@@ -223,7 +223,7 @@
 
   function render() {
     const inRun = game.mode === 'play' || game.mode === 'paused';
-    const stage = game.mode === 'title' ? 0 : game.world.stage;
+    const stage = game.mode === 'title' ? 0 : GD.stageAt(meters());
     GD.Art.backdrop(ctx, stage, game.world.scrollX, game.t);
     const fenceScreenX = C.RUN_METERS * C.PX_PER_METER - game.world.scrollX;
     if (fenceScreenX > -120 && fenceScreenX < C.VIEW_W + 120 && game.mode !== 'title') {

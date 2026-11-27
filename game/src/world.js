@@ -121,7 +121,7 @@
               GD.Art.oven(ctx, x, feetY, ob.flame || 0);
             }
             if (ob.kind === 'knife') {
-              GD.Art.knife(ctx, x, C.LANE_Y[lane] - 46, Math.sin(t * 9 + ob.x) * 0.4);
+              GD.Art.knife(ctx, x, C.LANE_Y[lane] - 56, Math.sin(t * 9 + ob.x) * 0.4);
             }
           }
         }

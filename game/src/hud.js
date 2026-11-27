@@ -21,7 +21,7 @@
     const x0 = 348;
     const x1 = 804;
     const y = 30;
-    panel(ctx, x0 - 14, 14, x1 - x0 + 28, 56, 0.66);
+    panel(ctx, x0 - 14, 14, x1 - x0 + 28, 78, 0.66);
     ctx.fillStyle = '#5d3a1a';
     ctx.beginPath();
     ctx.roundRect(x0, y + 12, x1 - x0, 12, 6);
@@ -47,7 +47,7 @@
     ctx.fillRect(x1 - 3, y + 2, 6, 30);
     label(ctx, view.stage === 1 ? 'THE KITCHEN' : 'THE FARMYARD', (x0 + x1) / 2, y - 2 + 12, 15, '#ffe9bd', 'center');
     const left = Math.max(0, Math.ceil(C.RUN_METERS - view.meters));
-    label(ctx, `${left} m to freedom`, (x0 + x1) / 2, y + 62 - 14, 14, '#ffe9bd', 'center');
+    label(ctx, `${left} m to freedom`, (x0 + x1) / 2, y + 56, 14, '#ffe9bd', 'center');
   }
 
   GD.Hud = {
@@ -64,8 +64,8 @@
       }
       label(ctx, view.muted ? 'MUTED' : 'SOUND ON', 1122, 50, 13, '#e8c188', 'right');
       if (view.hidden) {
-        panel(ctx, 492, 84, 168, 40, 0.7);
-        label(ctx, 'HIDDEN', 576, 111, 20, '#b7d977', 'center');
+        panel(ctx, 492, 100, 168, 40, 0.7);
+        label(ctx, 'HIDDEN', 576, 127, 20, '#b7d977', 'center');
       }
       if (view.gap < C.DANGER_GAP && view.mode === 'play') {
         const pulse = 0.35 + 0.3 * Math.sin(view.t * 10);

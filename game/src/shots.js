@@ -47,6 +47,7 @@
     },
     kitchen(game) {
       game.mode = 'play';
+      game.world.stage = 1;
       game.score = 780;
       game.cornCount = 23;
       game.world.scrollX = 5760;

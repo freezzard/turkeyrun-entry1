@@ -278,11 +278,11 @@
         const flicker = 0.82 + 0.18 * Math.sin(feetY + x);
         ctx.fillStyle = '#e8641c';
         ctx.beginPath();
-        ctx.ellipse(x, feetY - 44, 30 * flame * flicker, 22 * flame, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, feetY - 62, 32 * flame * flicker, 27 * flame, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#f7b733';
         ctx.beginPath();
-        ctx.ellipse(x, feetY - 40, 17 * flame * flicker, 13 * flame, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, feetY - 58, 18 * flame * flicker, 16 * flame, 0, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.fillStyle = '#22242a';
