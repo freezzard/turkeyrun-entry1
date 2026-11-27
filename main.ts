@@ -50,6 +50,44 @@ function countTreeBytes(dirPath: string): number {
   return counted;
 }
 
+function countTreeFiles(dirPath: string): number {
+  let totalFiles = 0;
+  const entries = readdirSync(dirPath, { withFileTypes: true });
+  for (const entry of entries) {
+    const entryPath = join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      totalFiles += countTreeFiles(entryPath);
+    }
+    if (entry.isFile()) {
+      totalFiles += 1;
+    }
+  }
+  const counted = totalFiles;
+  return counted;
+}
+
+// Preflight: fail loudly here, with the reason named, rather than letting the
+// dossier builder discover a missing tree or an over-cap game downstream.
+function preflight(): void {
+  const gameSource = join(repoDir, 'game');
+  const shotsSource = join(repoDir, 'screenshots');
+  if (!existsSync(gameSource)) {
+    throw new Error('gobble-dash hand-in: game/ is missing beside main.ts');
+  }
+  if (!existsSync(shotsSource)) {
+    throw new Error('gobble-dash hand-in: screenshots/ is missing beside main.ts');
+  }
+  const gameFiles = countTreeFiles(gameSource);
+  if (gameFiles > GAME_MAX_FILES) {
+    throw new Error(`gobble-dash hand-in: game/ holds ${gameFiles} files, over the ${GAME_MAX_FILES} cap`);
+  }
+  const gameBytes = countTreeBytes(gameSource);
+  if (gameBytes > GAME_MAX_BYTES) {
+    throw new Error(`gobble-dash hand-in: game/ is ${gameBytes} bytes, over the ${GAME_MAX_BYTES} cap`);
+  }
+}
+
+preflight();
 mkdirSync(outputDir, { recursive: true });
 copyTree('game', 'game');
 copyTree('screenshots', 'screenshots');
@@ -64,4 +102,6 @@ const dossierText = buildDossier(outputDir, {
 writeFileSync(join(outputDir, 'dossier.json'), dossierText);
 
 const gameBytes = countTreeBytes(join(outputDir, 'game'));
-console.log(`gobble-dash hand-in: game ${gameBytes} bytes, dossier ${Buffer.byteLength(dossierText)} bytes -> ${outputDir}`);
+const gameFiles = countTreeFiles(join(outputDir, 'game'));
+const shotFiles = countTreeFiles(join(outputDir, 'screenshots'));
+console.log(`gobble-dash hand-in: game ${gameFiles} files / ${gameBytes} bytes, ${shotFiles} screenshots, dossier ${Buffer.byteLength(dossierText)} bytes -> ${outputDir}`);
